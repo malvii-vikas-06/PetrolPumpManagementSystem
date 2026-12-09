@@ -1,13 +1,16 @@
+
 public class Diesel extends Fuel {
-    // Constructor passing Diesel values to parent Fuel class
-    public Diesel(double stock, double pricePerLitre, double minStock) {
-        super("Diesel", stock, pricePerLitre, minStock);
+
+    // Constructor
+    public Diesel(double stock, double price, double minStock) {
+        super("Diesel", stock, price, minStock);
     }
 
+    // Display diesel details
     public void displayDieselInfo() {
-        System.out.println("Fuel Type: " + getFuelType()
-                + " | Available Stock: " + getStock() + " L"
-                + " | Price: Rs." + getPricePerLitre() + "/L"
-                + " | Min Limit: " + getMinStock() + " L");
+        System.out.println("Fuel Type: " + getFuelType());
+        System.out.println("Available Stock: " + getStock() + " L");
+        System.out.println("Price: Rs." + getPricePerLitre() + "/L");
+        System.out.println("Minimum Stock: " + getMinStock() + " L");
     }
 }

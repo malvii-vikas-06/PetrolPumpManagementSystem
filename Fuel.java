@@ -1,10 +1,11 @@
+
 public class Fuel {
     private String fuelType;
     private double stock;
     private double pricePerLitre;
     private double minStock;
 
-    // Constructor to initialize common fuel properties
+    // Constructor
     public Fuel(String fuelType, double stock, double pricePerLitre, double minStock) {
         this.fuelType = fuelType;
         this.stock = stock;
@@ -12,6 +13,7 @@ public class Fuel {
         this.minStock = minStock;
     }
 
+    // Get fuel details
     public String getFuelType() {
         return fuelType;
     }
@@ -20,38 +22,40 @@ public class Fuel {
         return stock;
     }
 
-    public void setStock(double stock) {
-        this.stock = stock;
-    }
-
     public double getPricePerLitre() {
         return pricePerLitre;
-    }
-
-    public void setPricePerLitre(double pricePerLitre) {
-        this.pricePerLitre = pricePerLitre;
     }
 
     public double getMinStock() {
         return minStock;
     }
 
-    public void setMinStock(double minStock) {
-        this.minStock = minStock;
+    // Update stock
+    public void setStock(double stock) {
+        this.stock = stock;
     }
 
-    // Add purchased fuel to existing stock
+    // Update fuel price
+    public void setPricePerLitre(double price) {
+        pricePerLitre = price;
+    }
+
+    // Add fuel
     public void addStock(double quantity) {
-        this.stock = this.stock + quantity;
+        stock = stock + quantity;
     }
 
-    // Deduct sold fuel from existing stock
+    // Remove fuel
     public void deductStock(double quantity) {
-        this.stock = this.stock - quantity;
+        stock = stock - quantity;
     }
 
-    // Check if stock is at or below minimum limit
+    // Check low stock
     public boolean isLowStock() {
-        return this.stock <= this.minStock;
+        if (stock <= minStock) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }

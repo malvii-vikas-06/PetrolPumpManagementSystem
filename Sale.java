@@ -5,19 +5,21 @@ public class Sale {
     private double rate;
     private double totalAmount;
 
+    // Constructor
     public Sale(int billNo, String fuelType, double quantity, double rate) {
         this.billNo = billNo;
         this.fuelType = fuelType;
         this.quantity = quantity;
         this.rate = rate;
-        this.totalAmount = calculateBill();
+        totalAmount = calculateBill();
     }
 
-    // Calculate total bill amount
+    // Calculate bill
     public double calculateBill() {
         return quantity * rate;
     }
 
+    // Get bill details
     public int getBillNo() {
         return billNo;
     }
@@ -38,20 +40,23 @@ public class Sale {
         return totalAmount;
     }
 
-    // Print customer receipt
+    // Print customer bill
     public void printBill() {
-        System.out.println("\n---------- CUSTOMER BILL ----------");
-        System.out.println("Bill No      : " + billNo);
-        System.out.println("Fuel Type    : " + fuelType);
-        System.out.println("Quantity     : " + quantity + " Litres");
-        System.out.println("Rate         : Rs." + rate + " / Litre");
-        System.out.println("Total Amount : Rs." + totalAmount);
-        System.out.println("-----------------------------------");
+        System.out.println("\n----- CUSTOMER BILL -----");
+        System.out.println("Bill No: " + billNo);
+        System.out.println("Fuel Type: " + fuelType);
+        System.out.println("Quantity: " + quantity + " Litres");
+        System.out.println("Rate: Rs." + rate);
+        System.out.println("Total Amount: Rs." + totalAmount);
+        System.out.println("-------------------------");
     }
 
-    // Print single-line summary for transaction history
+    // Display transaction
     public void displayTransaction() {
-        System.out.println("Bill #" + billNo + " | " + fuelType + " | "
-                + quantity + " L | Rate: Rs." + rate + " | Total: Rs." + totalAmount);
+        System.out.println("Bill No: " + billNo);
+        System.out.println("Fuel: " + fuelType);
+        System.out.println("Quantity: " + quantity + " L");
+        System.out.println("Rate: Rs." + rate);
+        System.out.println("Total: Rs." + totalAmount);
     }
 }
