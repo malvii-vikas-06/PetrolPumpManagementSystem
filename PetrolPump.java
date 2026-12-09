@@ -9,7 +9,6 @@ public class PetrolPump {
 
     ArrayList<Sale> salesList = new ArrayList<Sale>();
     ArrayList<String> purchaseList = new ArrayList<String>();
-    ArrayList<Employee> employeeList = new ArrayList<Employee>();
     ArrayList<String> expenseList = new ArrayList<String>();
 
     double totalExpenses = 0;
@@ -19,7 +18,7 @@ public class PetrolPump {
 
     int nextBillNo = 1;
 
-    // It will Display the current Stock of petrol & diesel
+    // Display current petrol and diesel stock
     public void viewFuelStock() {
         System.out.println("\n--- FUEL STOCK ---");
         petrol.displayPetrolInfo();
@@ -27,18 +26,22 @@ public class PetrolPump {
         checkLowStock();
     }
 
-    // it will check if petrol or diesel stock is low
+    // Check whether fuel stock is low
     public void checkLowStock() {
         if (petrol.isLowStock()) {
             System.out.println("Petrol stock is low!");
+        } else {
+            System.out.println("Petrol stock is sufficient.");
         }
 
         if (diesel.isLowStock()) {
             System.out.println("Diesel stock is low!");
+        } else {
+            System.out.println("Diesel stock is sufficient.");
         }
     }
 
-    // This method will update the fuel stock, price and minimum stock
+    // Update fuel stock, price or minimum stock
     public void updateFuelStock(Scanner sc) {
         System.out.println("1. Petrol");
         System.out.println("2. Diesel");
@@ -53,7 +56,7 @@ public class PetrolPump {
             fuel = diesel;
         } else {
             System.out.println("Invalid choice!");
-            return;
+            return; // Stop method if fuel choice is invalid
         }
 
         System.out.println("1. Update Stock");
@@ -62,12 +65,17 @@ public class PetrolPump {
         System.out.print("Enter choice: ");
         int option = sc.nextInt();
 
+        if (option < 1 || option > 3) {
+            System.out.println("Invalid option!");
+            return; // Stop method if option is invalid
+        }
+
         System.out.print("Enter new value: ");
         double value = sc.nextDouble();
 
         if (value <= 0) {
             System.out.println("Invalid value!");
-            return;
+            return; // Stop method if value is invalid
         }
 
         if (option == 1) {
@@ -76,16 +84,13 @@ public class PetrolPump {
             fuel.setPricePerLitre(value);
         } else if (option == 3) {
             fuel.setStock(value);
-        } else {
-            System.out.println("Invalid option!");
-            return;
         }
 
         System.out.println("Updated successfully!");
         checkLowStock();
     }
 
-    // This method will record fuel sales and calculates the customer bill
+    // Record fuel sale and generate customer bill
     public void recordFuelSale(Scanner sc) {
         System.out.println("1. Petrol");
         System.out.println("2. Diesel");
@@ -100,31 +105,35 @@ public class PetrolPump {
             fuel = diesel;
         } else {
             System.out.println("Invalid choice!");
-            return;
+            return; // Stop method if fuel choice is invalid
         }
 
         System.out.print("Enter quantity: ");
         double quantity = sc.nextDouble();
 
-        if (quantity <= 0 || quantity > fuel.getStock()) {
+        if (quantity <= 0) {
+            System.out.println("Invalid quantity!");
+            return; // Stop method if quantity is invalid
+        } else if (quantity > fuel.getStock()) {
             System.out.println("Not enough stock!");
-            return;
+            return; // Stop method if stock is insufficient
         }
 
         // Deduct sold quantity from available stock
         fuel.deductStock(quantity);
 
-        // Create bill and calculate total amount
+        // Create customer bill
         Sale sale = new Sale(nextBillNo, fuel.getFuelType(), quantity, fuel.getPricePerLitre());
 
         salesList.add(sale);
         nextBillNo++;
 
+        // Print customer bill
         sale.printBill();
         checkLowStock();
     }
 
-    // This method adds fuel purchases and calculates purchase amount
+    // Add fuel purchase or display purchase records
     public void managePurchases(Scanner sc) {
         System.out.println("1. Add Purchase");
         System.out.println("2. View Purchases");
@@ -150,7 +159,7 @@ public class PetrolPump {
                 fuel = diesel;
             } else {
                 System.out.println("Invalid fuel!");
-                return;
+                return; // Stop method if fuel choice is invalid
             }
 
             System.out.print("Enter quantity in litres: ");
@@ -161,16 +170,16 @@ public class PetrolPump {
 
             if (quantity <= 0 || rate <= 0) {
                 System.out.println("Invalid quantity or rate!");
-                return;
+                return; // Stop method if input is invalid
             }
 
             // Calculate total purchase amount
             double amount = quantity * rate;
 
-            // Add purchased fuel to available stock
+            // Add purchased fuel to stock
             fuel.addStock(quantity);
 
-            // Update total purchase records
+            // Update total purchase amount
             totalPurchaseAmount = totalPurchaseAmount + amount;
 
             if (f == 1) {
@@ -179,13 +188,14 @@ public class PetrolPump {
                 dieselPurchased = dieselPurchased + quantity;
             }
 
-            // Store complete purchase details
-            purchaseList.add("Supplier: " + name +
-                    " | Fuel: " + fuel.getFuelType() +
-                    " | Quantity: " + quantity + " L" +
-                    " | Rate: Rs." + rate +
-                    " | Amount: Rs." + amount);
+            // Save purchase details
+            String purchase = name + " - " + fuel.getFuelType()
+                    + " - " + quantity + " L"
+                    + " - Rs." + amount;
 
+            purchaseList.add(purchase);
+
+            // Display purchase confirmation
             System.out.println("\n--- PURCHASE SUCCESSFUL ---");
             System.out.println("Fuel: " + fuel.getFuelType());
             System.out.println("Quantity: " + quantity + " L");
@@ -197,8 +207,12 @@ public class PetrolPump {
             // Display all purchase records
             System.out.println("\n--- PURCHASE RECORDS ---");
 
-            for (String p : purchaseList) {
-                System.out.println(p);
+            if (purchaseList.isEmpty()) {
+                System.out.println("No purchases found!");
+            } else {
+                for (String p : purchaseList) {
+                    System.out.println(p);
+                }
             }
 
             System.out.println("\nPetrol Purchased: " + petrolPurchased + " L");
@@ -210,56 +224,7 @@ public class PetrolPump {
         }
     }
 
-    // This method adds, displays and searches employee records
-    public void manageEmployees(Scanner sc) {
-        System.out.println("1. Add Employee");
-        System.out.println("2. Display Employees");
-        System.out.println("3. Search Employee");
-        System.out.print("Enter choice: ");
-        int choice = sc.nextInt();
-
-        if (choice == 1) {
-            System.out.print("Enter ID: ");
-            int id = sc.nextInt();
-
-            System.out.print("Enter Name: ");
-            String name = sc.next();
-
-            System.out.print("Enter Shift: ");
-            String shift = sc.next();
-
-            // Create and store employee object
-            Employee e = new Employee(id, name, shift);
-            employeeList.add(e);
-
-            System.out.println("Employee added!");
-
-        } else if (choice == 2) {
-            // Display all employees
-            for (Employee e : employeeList) {
-                e.displayEmployee();
-            }
-
-        } else if (choice == 3) {
-            // Search employee using employee ID
-            System.out.print("Enter Employee ID: ");
-            int id = sc.nextInt();
-
-            for (Employee e : employeeList) {
-                if (e.getId() == id) {
-                    e.displayEmployee();
-                    return;
-                }
-            }
-
-            System.out.println("Employee not found!");
-
-        } else {
-            System.out.println("Invalid choice!");
-        }
-    }
-
-    // This method adds expenses and calculates total expenses
+    // Add expenses or display expense records
     public void manageExpenses(Scanner sc) {
         System.out.println("1. Add Expense");
         System.out.println("2. View Expenses");
@@ -277,10 +242,10 @@ public class PetrolPump {
 
             if (amount <= 0) {
                 System.out.println("Invalid amount!");
-                return;
+                return; // Stop method if amount is invalid
             }
 
-            // Store expense record and update total
+            // Save expense and update total expenses
             expenseList.add(desc + " - Rs." + amount);
             totalExpenses = totalExpenses + amount;
 
@@ -289,11 +254,15 @@ public class PetrolPump {
             System.out.println("Total Expenses: Rs." + totalExpenses);
 
         } else if (choice == 2) {
-            // Display all expenses and their total amount
+            // Display all expense records
             System.out.println("\n--- EXPENSE RECORDS ---");
 
-            for (String e : expenseList) {
-                System.out.println(e);
+            if (expenseList.isEmpty()) {
+                System.out.println("No expenses found!");
+            } else {
+                for (String e : expenseList) {
+                    System.out.println(e);
+                }
             }
 
             System.out.println("-----------------------");
@@ -304,16 +273,20 @@ public class PetrolPump {
         }
     }
 
-    // This method displays all previous customer transactions
+    // Display previous customer transactions
     public void viewTransactionHistory() {
         System.out.println("--- TRANSACTION HISTORY ---");
 
-        for (Sale s : salesList) {
-            s.displayTransaction();
+        if (salesList.isEmpty()) {
+            System.out.println("No transactions found!");
+        } else {
+            for (Sale s : salesList) {
+                s.displayTransaction();
+            }
         }
     }
 
-    // This method calculates separate petrol and diesel sales
+    // Calculate and display the daily sales report
     public void generateDailyReport() {
         double petrolSold = 0;
         double dieselSold = 0;
@@ -321,12 +294,12 @@ public class PetrolPump {
         double dieselSales = 0;
         double totalSales = 0;
 
-        // Calculate fuel quantity and amount from all sales
+        // Calculate petrol and diesel sales
         for (Sale s : salesList) {
             if (s.getFuelType().equals("Petrol")) {
                 petrolSold = petrolSold + s.getQuantity();
                 petrolSales = petrolSales + s.getTotalAmount();
-            } else {
+            } else if (s.getFuelType().equals("Diesel")) {
                 dieselSold = dieselSold + s.getQuantity();
                 dieselSales = dieselSales + s.getTotalAmount();
             }

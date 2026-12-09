@@ -1,4 +1,3 @@
-
 public class Petrol extends Fuel {
 
     // Constructor
