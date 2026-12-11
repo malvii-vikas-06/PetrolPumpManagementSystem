@@ -329,3 +329,7 @@ Possible improvements include:
 
 *This project is created for learning and demonstrating basic Java
 programming and object-oriented programming concepts.*
+
+## Project Documentation
+
+[View Project Documentation (PDF)](docs/PROJECT_DOCUMENTATION.pdf)
