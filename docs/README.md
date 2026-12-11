@@ -3,7 +3,7 @@
 A simple **Java console-based application** for managing the daily
 activities of a petrol pump. The project allows a manager to check fuel
 stock, update fuel details, record customer sales, manage fuel
-purchases, maintain employee records, track expenses, and view reports.
+purchases, track expenses, and view reports.
 
 ## 1. Project Overview
 
@@ -25,8 +25,6 @@ provides options to manage the petrol pump.
     the sold quantity from stock, and generates a bill.
 -   **Fuel Purchase Management:** Records fuel purchased from suppliers,
     adds the quantity to stock, and calculates the purchase amount.
--   **Employee Management:** Adds employees, displays employee records,
-    and searches employees by ID.
 -   **Expense Management:** Records expenses and calculates the total
     expenses.
 -   **Transaction History:** Displays previously recorded customer
@@ -41,10 +39,10 @@ provides options to manage the petrol pump.
 
 -   **Java:** Main programming language used to develop the application.
 -   **Java Classes and Objects:** Used to represent the petrol pump,
-    fuel, employees, and sales.
+    fuel and sales.
 -   **Object-Oriented Programming (OOP):** Used to organize the program
     into separate classes.
--   **ArrayList:** Used to store sales, purchases, employees, and
+-   **ArrayList:** Used to store sales, purchases, and
     expenses while the program is running.
 -   **Scanner:** Used to accept input from the manager through the
     console.
@@ -61,7 +59,6 @@ PetrolPumpManagementSystem/
 ├── Fuel.java
 ├── Petrol.java
 ├── Diesel.java
-├── Employee.java
 └── Sale.java
 ```
 
@@ -76,7 +73,7 @@ PetrolPumpManagementSystem/
 
   `PetrolPump.java`                   Contains the main petrol pump
                                       operations, including stock, sales,
-                                      purchases, employees, expenses, and
+                                      purchases, expenses, and
                                       reports.
 
   `Fuel.java`                         Parent class that stores common
@@ -90,9 +87,6 @@ PetrolPumpManagementSystem/
   `Diesel.java`                       Child class of `Fuel` that
                                       represents diesel and displays
                                       diesel information.
-
-  `Employee.java`                     Stores and displays employee ID,
-                                      name, and shift.
 
   `Sale.java`                         Stores customer sale details,
                                       calculates the bill amount, and
@@ -147,11 +141,10 @@ After successful login, the application displays the following menu:
 2. Update Fuel Stock
 3. Record Fuel Sale
 4. Add Fuel Purchase
-5. Employee Management
-6. Expense Management
-7. Transaction History
-8. Daily Sales Report
-9. Exit
+5. Expense Management
+6. Transaction History
+7. Daily Sales Report
+8. Exit
 ```
 
 Select an option by entering its number.
@@ -213,7 +206,7 @@ Select an option by entering its number.
     is used for the main menu.
 -   **`while` loop:** Repeats the menu until the manager selects Exit.
 -   **`for-each` loop:** Goes through each item in a collection, such as
-    displaying all employee or transaction records.
+    displaying all transaction records.
 -   **`break`:** Exits a loop or a `switch` block.
 -   **`return`:** Exits the current method and can optionally send a
     value back.
@@ -222,7 +215,7 @@ Select an option by entering its number.
 
 -   **ArrayList:** A resizable collection used to store multiple objects
     or values. This project uses ArrayLists for sales, purchases,
-    employees, and expenses.
+    and expenses.
 -   **`add()`:** Adds an item to an ArrayList.
 -   **`size()`:** Returns the number of items in an ArrayList.
 -   **`private`:** Restricts direct access to a variable or method from
@@ -309,7 +302,7 @@ This project demonstrates the following Java concepts:
     interface.
 -   Records are stored in ArrayLists in memory. They are not saved to a
     database or file.
--   Sales, purchases, employee records, and expenses are cleared when
+-   Sales, purchases, and expenses are cleared when
     the program closes.
 -   The daily report currently summarizes records from the current
     program session; it does not filter records by calendar date.
@@ -324,7 +317,6 @@ Possible improvements include:
 -   Adding date and time to sales and purchase records.
 -   Generating printable bills and reports.
 -   Adding a graphical user interface.
--   Adding separate login accounts for managers and employees.
 -   Adding search, update, and delete options for stored records.
 
 ## 13. Author
